@@ -1,0 +1,42 @@
+const { test, expect } = require('@playwright/test');
+test('member creates a local vault and saved income survives reload', async ({ page, browserName }) => {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /welcome to your money mission/i })).toBeVisible();
+  await page.locator('#memberName').fill('Sample Member');
+  await page.locator('#pass').fill('SamplePassphrase!234');
+  await page.locator('#pass2').fill('SamplePassphrase!234');
+  await page.getByRole('button', { name: 'Create my private tracker' }).click();
+  await expect(page.getByRole('heading', { name: 'Hello, Sample Member!' })).toBeVisible();
+  await page.getByRole('button', { name: 'Income', exact: true }).click();
+  await page.getByRole('button', { name: 'Add income' }).click();
+  await page.locator('#f_name').fill('Sample salary');
+  await page.locator('#f_amount').fill('2500');
+  await page.locator('#saveForm').click();
+  await expect(page.getByText('Sample salary')).toBeVisible();
+  await page.reload();
+  await page.locator('#pass').fill('SamplePassphrase!234');
+  await page.getByRole('button', { name: 'Unlock my tracker' }).click();
+  await page.getByRole('button', { name: 'Income', exact: true }).click();
+  await expect(page.getByText('Sample salary')).toBeVisible();
+  expect(errors, 'Browser errors in ' + browserName + ': ' + errors.join('; ')).toEqual([]);
+});
+test('mobile layout has no page-level horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('#memberName').fill('Mobile Test');
+  await page.locator('#pass').fill('SamplePassphrase!234');
+  await page.locator('#pass2').fill('SamplePassphrase!234');
+  await page.getByRole('button', { name: 'Create my private tracker' }).click();
+  const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }));
+  expect(dimensions.page).toBeLessThanOrEqual(dimensions.viewport + 1);
+  await page.getByRole('button', { name: 'Debts & loans', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Debts & loans' })).toBeVisible();
+});
+test('short passwords are rejected', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#pass').fill('short');
+  await page.getByRole('button', { name: 'Create my private tracker' }).click();
+  await expect(page.locator('#gateError')).toContainText('at least 10 characters');
+});
