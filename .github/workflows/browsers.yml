@@ -9,18 +9,29 @@ permissions:
   contents: read
 jobs:
   browser-tests:
-    name: ${{ matrix.browser }} / ${{ matrix.project }}
+    name: ${{ matrix.project }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
-        project: [desktop, mobile]
+        project: [chromium-desktop, firefox-desktop, webkit-desktop, chromium-mobile, webkit-mobile]
+        include:
+          - project: chromium-desktop
+            browser: chromium
+          - project: firefox-desktop
+            browser: firefox
+          - project: webkit-desktop
+            browser: webkit
+          - project: chromium-mobile
+            browser: chromium
+          - project: webkit-mobile
+            browser: webkit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save @playwright/test
+          cache: npm
+      - run: npm install
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npx playwright test --project=${{ matrix.project }} --browser=${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.project }}
