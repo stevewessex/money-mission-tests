@@ -7,8 +7,11 @@ module.exports = defineConfig({
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], browserName: 'chromium' } },
-    { name: 'mobile', use: { ...devices['iPhone 13'], browserName: 'webkit' } }
+    { name: 'chromium-desktop', use: { ...devices['Desktop Chrome'], browserName: 'chromium' } },
+    { name: 'firefox-desktop', use: { ...devices['Desktop Firefox'], browserName: 'firefox' } },
+    { name: 'webkit-desktop', use: { ...devices['Desktop Safari'], browserName: 'webkit' } },
+    { name: 'chromium-mobile', use: { ...devices['Pixel 7'], browserName: 'chromium' } },
+    { name: 'webkit-mobile', use: { ...devices['iPhone 13'], browserName: 'webkit' } }
   ],
   webServer: {
     command: 'node test-server.cjs',
