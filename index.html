@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43"><meta name="description" content="Your private, local-first personal finance tracker.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+<title>The Money Mission</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#" aria-label="The Money Mission home"><span class="brand-mark">£</span><span>The Money Mission</span></a><span id="privacyStatus" class="privacy">Private on this device</span><button id="lockButton" class="small secondary hidden" type="button">Lock</button></header>
+<main id="app" class="shell">
+<section id="gate" class="gate">
+<div class="eyebrow">YOUR MONEY. YOUR DEVICE. YOUR CONTROL.</div>
+<h1>Welcome to your Money Mission</h1>
+<p class="intro">A private place to understand your money, plan ahead and make progress. Your financial information is encrypted and stored on this device.</p>
+<div class="gate-card">
+<div id="createFields">
+<label for="memberName">What should we call you?</label><input id="memberName" autocomplete="name" maxlength="60" placeholder="Your name">
+<label for="pass">Create a private passphrase</label><input id="pass" type="password" autocomplete="new-password" minlength="10" placeholder="At least 10 characters">
+<label for="pass2">Confirm your passphrase</label><input id="pass2" type="password" autocomplete="new-password" minlength="10" placeholder="Enter it again">
+<button id="createButton" class="primary full" type="button">Create my private tracker</button>
+</div>
+<div id="unlockFields" class="hidden"><label for="unlockPass">Your passphrase</label><input id="unlockPass" type="password" autocomplete="current-password"><button id="unlockButton" class="primary full" type="button">Unlock my tracker</button></div>
+<p id="gateError" class="error" role="alert"></p>
+<p class="fine">Keep your passphrase safe. It cannot be reset by us. If you lose it and have no backup, your encrypted information cannot be recovered.</p>
+</div>
+<div class="trust"><span>🔒 Encrypted locally</span><span>◎ No central financial database</span><span>↗ Works offline after installation</span></div>
+</section>
+<section id="workspace" class="hidden">
+<div class="welcome-row"><div><div class="eyebrow">YOUR FINANCIAL PICTURE</div><h1 id="helloHeading">Hello!</h1><p class="muted">Small steps. Clearer choices. More control.</p></div><div class="month-chip" id="todayLabel"></div></div>
+<nav class="tabs" aria-label="Tracker sections">
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="income">Income</button><button class="tab" data-tab="bills">Bills</button><button class="tab" data-tab="debts">Debts &amp; loans</button><button class="tab" data-tab="savings">Savings</button><button class="tab" data-tab="pensions">Pensions</button><button class="tab" data-tab="payslips">Payslips</button><button class="tab" data-tab="profile">My details</button><button class="tab" data-tab="backup">Backup</button>
+</nav>
+<div id="view" class="view" aria-live="polite"></div>
+<footer class="app-footer"><span>Your information stays on this device.</span><span id="lastSaved"></span></footer>
+</section>
+</main>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button id="closeModal" class="close" aria-label="Close">×</button><h2 id="modalTitle">Add item</h2><form id="itemForm"><div id="formFields"></div><p id="formError" class="error"></p><button class="primary full" type="submit">Save</button></form></div></div>
+<script src="/app.js" defer></script>
+</body></html>
