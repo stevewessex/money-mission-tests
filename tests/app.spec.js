@@ -41,3 +41,28 @@ test('short passwords are rejected', async ({ page }) => {
   await page.getByRole('button', { name: 'Create my private tracker' }).click();
   await expect(page.locator('#gateError')).toContainText('at least 10 characters');
 });
+
+test('debt payoff and pension projections calculate from saved entries', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#memberName').fill('Calculator Test');
+  await page.locator('#pass').fill('SamplePassphrase!234');
+  await page.locator('#pass2').fill('SamplePassphrase!234');
+  await page.getByRole('button', { name: 'Create my private tracker' }).click();
+  await page.getByRole('button', { name: 'Debts & loans', exact: true }).click();
+  await page.getByRole('button', { name: 'Add debt' }).click();
+  await page.locator('#f_name').fill('Test loan');
+  await page.locator('#f_balance').fill('1200');
+  await page.locator('#f_payment').fill('110');
+  await page.locator('#f_apr').fill('12');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText(/months ·/)).toBeVisible();
+  await page.getByRole('button', { name: 'Pensions', exact: true }).click();
+  await page.getByRole('button', { name: 'Add pension' }).click();
+  await page.locator('#f_name').fill('Workplace pension');
+  await page.locator('#f_balance').fill('10000');
+  await page.locator('#f_monthly').fill('150');
+  await page.locator('#f_employer').fill('100');
+  await page.locator('#f_growth').fill('4');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText(/20 years/)).toBeVisible();
+});
