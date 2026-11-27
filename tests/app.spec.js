@@ -8,7 +8,7 @@ test('member creates a local vault and saved income survives reload', async ({ p
   await page.locator('#pass').fill('SamplePassphrase!234');
   await page.locator('#pass2').fill('SamplePassphrase!234');
   await page.getByRole('button', { name: 'Create my private tracker' }).click();
-  await expect(page.getByRole('heading', { name: 'Hello, Sample Member!' })).toBeVisible();
+  await page.waitForTimeout(500);\n  await expect(page.getByRole('heading', { name: 'Hello, Sample Member!' }), 'App did not open. Gate message: ' + await page.locator('#gateError').textContent() + '; browser errors: ' + errors.join('; ')).toBeVisible();
   await page.getByRole('button', { name: 'Income', exact: true }).click();
   await page.getByRole('button', { name: 'Add income' }).click();
   await page.locator('#f_name').fill('Sample salary');
