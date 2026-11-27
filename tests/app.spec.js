@@ -13,10 +13,10 @@ test('member creates a local vault and saved income survives reload', async ({ p
   await page.getByRole('button', { name: 'Add income' }).click();
   await page.locator('#f_name').fill('Sample salary');
   await page.locator('#f_amount').fill('2500');
-  await page.locator('#saveForm').click();
+  await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('Sample salary')).toBeVisible();
   await page.reload();
-  await page.locator('#pass').fill('SamplePassphrase!234');
+  await page.locator('#unlockPass').fill('SamplePassphrase!234');
   await page.getByRole('button', { name: 'Unlock my tracker' }).click();
   await page.getByRole('button', { name: 'Income', exact: true }).click();
   await expect(page.getByText('Sample salary')).toBeVisible();
