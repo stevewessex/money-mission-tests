@@ -37,6 +37,7 @@ test('mobile layout has no page-level horizontal overflow', async ({ page }) => 
 });
 test('short passwords are rejected', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#memberName').fill('Password Test');
   await page.locator('#pass').fill('short');
   await page.getByRole('button', { name: 'Create my private tracker' }).click();
   await expect(page.locator('#gateError')).toContainText('at least 10 characters');
