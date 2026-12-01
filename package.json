@@ -1,6 +1,12 @@
 {
   "name": "money-mission-browser-checks",
   "private": true,
-  "scripts": { "test": "playwright test" },
-  "devDependencies": { "@playwright/test": "1.56.1" }
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium-desktop --project=chromium-mobile",
+    "verify:baseline": "sha256sum -c baseline.sha256"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
 }

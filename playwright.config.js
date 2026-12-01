@@ -4,7 +4,8 @@ module.exports = defineConfig({
   timeout: 45000,
   expect: { timeout: 10000 },
   retries: 0,
-  reporter: [['list']],
+  forbidOnly: !!process.env.CI,
+  reporter: [['list'], ['html', { open: 'never' }]],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
     { name: 'chromium-desktop', use: { ...devices['Desktop Chrome'], browserName: 'chromium' } },

@@ -1,9 +1,45 @@
-# The Money Mission — browser test repository
+# The Money Mission
 
-Private repository for automated browser checks and test-only sample data. Never commit real member details, payslips, passwords, backups or financial records.
+A private, free, local-first personal finance tracker that runs entirely in the browser. Financial data is encrypted on the member's own device (AES-GCM with a PBKDF2-derived key) and is never sent to a server.
 
-The workflow checks Chromium, Firefox and WebKit (the engine used by Safari) on GitHub-hosted runners. The mobile project uses an iPhone-sized WebKit viewport; it is not a substitute for testing on a physical iPhone or iPad.
+## Status
 
-The workflow installs Playwright on the runner and starts a local static server. It does not upload app records or call a financial-data service.
+**Not released to members.** The application is being remediated in reviewed stages. Known problems (data-loss, failed-save handling, backup validation and a stored script-injection risk in restore) are recorded as expected-failure tests in `tests/known-bugs.spec.js` and must be fixed and independently verified before any member uses the app.
 
-**Current status:** browser checks are being set up. The application source files must be added to this repository before the workflow can pass.
+Nothing here claims that any browser or device is supported until the CI results show it. The mobile projects use emulated viewports and are not a substitute for testing on physical phones and tablets.
+
+## What is in the repository
+
+| Path | Purpose |
+|---|---|
+| `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest` | The application ("runtime files"). Pinned by `baseline.sha256`. |
+| `tests/` | Playwright tests (see below). Test code only; never deployed. |
+| `tests/fixtures/golden-v1.json` | **Synthetic** vault records produced by the original app. Public throwaway passphrases. Never put real data here. |
+| `baseline.sha256` | SHA-256 of the five runtime files. CI fails if they change without a deliberate baseline update. |
+| `test-server.cjs` | Static server used by the tests. |
+| `.github/workflows/` | `browsers.yml` runs the tests on five browser projects; `generate-lockfile.yml` is a one-off helper. |
+
+## Rules
+
+- Vault format stays exactly `{salt, iv, cipher, version: 1}` with PBKDF2 at 310,000 iterations until a migration is deliberately approved. Any vault written by any version must still open with the frozen original unlock logic in `tests/helpers.js` (`legacyUnlock`).
+- Never commit real member details, payslips, passphrases, backups or financial records.
+- The whole project must cost £0 to run. Hosting only distributes the app files; financial data is never uploaded or stored centrally.
+- Changing a runtime file means updating `baseline.sha256` in the same reviewed commit.
+
+## Tests
+
+```
+npm ci
+npx playwright install --with-deps chromium firefox webkit
+npm test                 # all five projects
+npm run test:chromium    # Chromium desktop and mobile only
+npm run verify:baseline  # runtime files unchanged?
+```
+
+- `tests/app.spec.js`: core behaviour (create, unlock, wrong passphrase, layout, calculations).
+- `tests/golden-fixtures.spec.js`: the golden v1 vaults unlock, are not rewritten by unlocking, keep the exact v1 shape after edits, and round-trip through backup/restore.
+- `tests/known-bugs.spec.js`: nine tests marked `test.fail()`. Each states the correct behaviour. When a stage fixes a bug, its test starts passing, Playwright reports "expected to fail but passed", and the fixing commit removes the `test.fail()` line.
+
+## Lockfile
+
+Run the **Generate lockfile** workflow from the Actions tab, download the `package-lock.json` artifact, and commit it to the repository root. CI then installs with `npm ci`.
