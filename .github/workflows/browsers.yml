@@ -2,13 +2,31 @@ name: Cross-browser checks
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  runtime-baseline:
+    name: runtime files match baseline.sha256
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Runtime files must match the reviewed baseline
+        run: sha256sum -c baseline.sha256
+  lockfile:
+    name: package-lock.json is committed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require a lockfile (generate one with the "Generate lockfile" workflow)
+        run: test -f package-lock.json
   browser-tests:
     name: ${{ matrix.project }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -29,6 +47,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - name: Install dependencies (npm ci when a lockfile exists)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else echo "::warning::package-lock.json missing, falling back to npm install"; npm install; fi
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npx playwright test --project=${{ matrix.project }}
+      - name: Upload test results, traces and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.project }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
