@@ -1,6 +1,5 @@
-// KNOWN-BUG TESTS. Each one states the CORRECT behaviour and is marked test.fail(), because the app at the Stage 0 baseline
-// (commit 1aaf063) does not do it yet. CI stays green while the bug exists. When a stage fixes the bug the test starts passing,
-// Playwright reports "expected to fail but passed", and the fix commit must delete the test.fail() line, so a regression turns CI red.
+// KNOWN-BUG REGRESSION TESTS (KB1-KB9). Each one states the CORRECT behaviour. They began as expected failures (test.fail()) at the Stage 0
+// baseline (commit 1aaf063); each stage removed the test.fail() line when its bug was fixed, so a regression now turns CI red.
 // Every one of these was observed against the real, unmodified app in Chromium before being written.
 const { test, expect } = require('@playwright/test');
 const { PASS, createTracker, openTab, openAddForm, addEntry, craftBackup, backupFile, acceptDialogs, downloadBackup, settle, startTempServer } = require('./helpers');
@@ -105,7 +104,6 @@ test('KB6 a hostile id inside a backup can never run script', async ({ page }) =
 });
 
 test('KB7 an updated app.js reaches a client that already has the service worker installed', async ({ page, browserName }) => {
-  test.fail();   // today: cache-first with a constant cache name keeps serving the old code forever
   test.skip(browserName === 'webkit', 'service-worker timing in WebKit is unverified; revisit once CI output exists');
   const server = await startTempServer();
   try {
