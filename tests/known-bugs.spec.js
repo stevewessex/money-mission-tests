@@ -8,7 +8,6 @@ const { PASS, createTracker, openTab, openAddForm, addEntry, craftBackup, backup
 const soft = { timeout: 4000 };
 
 test('KB1 locking empties the page of financial data and closes any open edit form', async ({ page }) => {
-  test.fail();   // today: #view keeps its HTML and an open modal stays visible over the lock screen
   await createTracker(page);
   await addEntry(page, 'income', { name: 'Secret Employer Ltd', amount: 4321 });
   await openAddForm(page, 'income');
@@ -133,7 +132,6 @@ test('KB8 restoring a backup shows a visible success message', async ({ page }) 
 });
 
 test('KB9 pressing Escape closes the edit dialog', async ({ page }) => {
-  test.fail();   // today: Escape does nothing
   await createTracker(page);
   await openAddForm(page, 'income');
   await page.keyboard.press('Escape');
