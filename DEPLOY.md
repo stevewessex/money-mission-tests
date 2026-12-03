@@ -4,7 +4,7 @@ Decision (agreed): a separate web address on free static hosting, not part of th
 The hosting only hands out the app files. Members' financial information is never uploaded or stored there; it stays encrypted on each member's own device.
 
 ## What gets hosted
-Only the files `build-site.sh` copies into `dist/`: `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest` and `_headers`.
+Only the files `build-site.sh` copies into `dist/`: `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `_headers` and the four app icons in `icons/`.
 Tests, package files and this guide are not hosted. CI checks this on every push ("deploy bundle contains only the app files").
 
 ## Free-plan limits (from Cloudflare's own documentation, read 3 December 2026; these can change and are not promises)
@@ -34,5 +34,6 @@ Tests, package files and this guide are not hosted. CI checks this on every push
 ## After it is live
 - Open the address on a phone and on a computer, create a vault with a test passphrase, add an entry, lock, unlock.
 - Check the security headers with a free checker such as securityheaders.com. Expect a good grade and a Content-Security-Policy.
+- Try installing it: on Android Chrome use the menu's Install app / Add to Home screen; on iPhone Safari use Share then Add to Home Screen. The icons and manifest are tested here, but the install prompt itself can only be checked on a real phone.
 - A custom address on your own domain is optional and free to add on Pages, but I have not verified the DNS steps for your setup. Start with the `.pages.dev` address.
 - The README still says the app is not released to members. It has not had an independent security review, a real-device test, or a full accessibility check.

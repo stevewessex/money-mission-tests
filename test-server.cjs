@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = __dirname;
-const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
 // Apply the same _headers file that production uses, so the tests run under the real security headers.
 const headerRules = (() => { try { const rules = []; let cur = null; for (const line of fs.readFileSync(path.join(root, '_headers'), 'utf8').split(/\r?\n/)) { if (!line.trim() || line.trim().startsWith('#')) continue; if (!/^\s/.test(line)) { cur = { pattern: line.trim(), headers: [] }; rules.push(cur); } else if (cur) { const i = line.indexOf(':'); cur.headers.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]); } } return rules; } catch (e) { return []; } })();
 const patternMatches = (pattern, pathname) => pattern === '/*' || (pattern.endsWith('/*') ? pathname.startsWith(pattern.slice(0, -1)) : pattern === pathname);

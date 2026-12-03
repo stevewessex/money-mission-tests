@@ -1,5 +1,5 @@
-const CACHE='money-mission-shell-v2';
-const ASSETS=['/','/index.html','/styles.css','/app.js','/manifest.webmanifest'];
+const CACHE='money-mission-shell-v3';
+const ASSETS=['/','/index.html','/styles.css','/app.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // Network first, so a newly deployed app.js reaches installed clients on their next load; the saved copy is only the offline fallback.

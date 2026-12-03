@@ -4,5 +4,6 @@ set -eu
 rm -rf dist
 mkdir dist
 cp index.html app.js styles.css sw.js manifest.webmanifest _headers dist/
+cp -r icons dist/icons
 echo "Built dist/:"
 ls -A dist
