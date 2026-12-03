@@ -21,7 +21,6 @@ test('KB1 locking empties the page of financial data and closes any open edit fo
 });
 
 test('KB2 submitting the item form twice creates exactly one entry', async ({ page }) => {
-  test.fail();   // today: two entries
   await createTracker(page);
   await openAddForm(page, 'income');
   await page.locator('#f_name').fill('Twice');
@@ -32,7 +31,6 @@ test('KB2 submitting the item form twice creates exactly one entry', async ({ pa
 });
 
 test('KB3 a failed save is reported as NOT saved, and retrying creates no duplicate', async ({ page }) => {
-  test.fail();   // today: no message, footer still says Saved, and the retry duplicates the entry
   await page.addInitScript(() => {
     const original = IDBObjectStore.prototype.put;
     window.__failNextPut = false;
@@ -56,7 +54,6 @@ test('KB3 a failed save is reported as NOT saved, and retrying creates no duplic
 });
 
 test('KB4 a second tab holding a stale "create" form cannot overwrite an existing vault', async ({ context }) => {
-  test.fail();   // today: tab B overwrites the vault and tab A's passphrase no longer works
   const A = await context.newPage(); const B = await context.newPage();
   await A.goto('/'); await B.goto('/');
   await A.locator('#memberName').fill('Tab A'); await A.locator('#pass').fill('Passphrase-AAAA-1111'); await A.locator('#pass2').fill('Passphrase-AAAA-1111');
