@@ -4,7 +4,7 @@ A private, free, local-first personal finance tracker that runs entirely in the 
 
 ## Status
 
-**Not released to members.** The application is being remediated in reviewed stages. The nine problems found in the first review (KB1-KB9) are fixed and covered by regression tests in `tests/known-bugs.spec.js`. Still open: two unlocked tabs saving at the same time can lose changes, and a device that already has an older service worker installed switches to the new one only when its browser next checks for updates. These must be resolved and independently verified before any member uses the app.
+**Not released to members.** The application is being remediated in reviewed stages. The nine problems found in the first review (KB1-KB9) are fixed and covered by regression tests in `tests/known-bugs.spec.js`. Still open: a device that already has an older service worker installed switches to the new one only when its browser next checks for updates. These must be resolved and independently verified before any member uses the app.
 
 Nothing here claims that any browser or device is supported until the CI results show it. The mobile projects use emulated viewports and are not a substitute for testing on physical phones and tablets.
 
@@ -38,7 +38,7 @@ npm run verify:baseline  # runtime files unchanged?
 
 - `tests/app.spec.js`: core behaviour (create, unlock, wrong passphrase, layout, calculations).
 - `tests/golden-fixtures.spec.js`: the golden v1 vaults unlock, are not rewritten by unlocking, keep the exact v1 shape after edits, and round-trip through backup/restore.
-- `tests/known-bugs.spec.js`: no tests marked `test.fail()`. KB2-KB4 were fixed in Stage 1, KB5, KB6 and KB8 in Stage 2, KB1 and KB9 in Stage 3, and KB7 in Stage 4, so all nine now run as normal regression tests. Each states the correct behaviour. When a stage fixes a bug, its test starts passing, Playwright reports "expected to fail but passed", and the fixing commit removes the `test.fail()` line.
+- `tests/known-bugs.spec.js`: no tests marked `test.fail()`. KB2-KB4 were fixed in Stage 1, KB5, KB6 and KB8 in Stage 2, KB1 and KB9 in Stage 3, and KB7 in Stage 4, so all nine now run as normal regression tests. `tests/two-windows.spec.js` (KB10, Stage 5) checks that a window holding stale data cannot overwrite changes saved by another window. Each states the correct behaviour. When a stage fixes a bug, its test starts passing, Playwright reports "expected to fail but passed", and the fixing commit removes the `test.fail()` line.
 
 ## Lockfile
 
