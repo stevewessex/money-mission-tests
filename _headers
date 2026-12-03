@@ -5,7 +5,8 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Cross-Origin-Opener-Policy: same-origin
+
+# Cross-Origin-Opener-Policy is deliberately NOT set: with it the Firefox test browser hung, and this app never opens other windows.
 
 # The service worker file must always be re-checked so new versions of the app are noticed.
 /sw.js
