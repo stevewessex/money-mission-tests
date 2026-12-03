@@ -104,7 +104,6 @@ test('KB6 a hostile id inside a backup can never run script', async ({ page }) =
 });
 
 test('KB7 an updated app.js reaches a client that already has the service worker installed', async ({ page, browserName }) => {
-  test.skip(browserName === 'webkit', 'service-worker timing in WebKit is unverified; revisit once CI output exists');
   const server = await startTempServer();
   try {
     await page.goto(server.url + '/');
