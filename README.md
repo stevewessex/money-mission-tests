@@ -38,7 +38,7 @@ npm run verify:baseline  # runtime files unchanged?
 
 - `tests/app.spec.js`: core behaviour (create, unlock, wrong passphrase, layout, calculations).
 - `tests/golden-fixtures.spec.js`: the golden v1 vaults unlock, are not rewritten by unlocking, keep the exact v1 shape after edits, and round-trip through backup/restore.
-- `tests/known-bugs.spec.js`: nine tests marked `test.fail()`. Each states the correct behaviour. When a stage fixes a bug, its test starts passing, Playwright reports "expected to fail but passed", and the fixing commit removes the `test.fail()` line.
+- `tests/known-bugs.spec.js`: six tests marked `test.fail()` (KB1, KB5-KB9; KB2-KB4 were fixed in Stage 1 and now run as normal tests). Each states the correct behaviour. When a stage fixes a bug, its test starts passing, Playwright reports "expected to fail but passed", and the fixing commit removes the `test.fail()` line.
 
 ## Lockfile
 
