@@ -72,7 +72,6 @@ test('KB4 a second tab holding a stale "create" form cannot overwrite an existin
 });
 
 test('KB5 a backup missing sections is rejected and the existing vault is left untouched', async ({ page }) => {
-  test.fail();   // today: it "restores", replaces the vault, and breaks the dashboard on every later unlock
   await createTracker(page);
   await addEntry(page, 'income', { name: 'Original entry', amount: 7 });
   const partial = await craftBackup('Crafted-Partial-Pass-1', { profile: { name: 'Partial' }, income: [] });
@@ -92,7 +91,6 @@ test('KB5 a backup missing sections is rejected and the existing vault is left u
 });
 
 test('KB6 a hostile id inside a backup can never run script', async ({ page }) => {
-  test.fail();   // today: the id breaks out of a data- attribute and the payload runs on every render
   await createTracker(page);
   const payload = 'x"><img src=x onerror="window.__pwned=\'fired\'">';
   const hostile = await craftBackup('Crafted-Xss-Pass-1', { profile: { name: 'Crafted' }, income: [{ id: payload, name: 'Job', amount: 1, frequency: 'Monthly' }], bills: [], debts: [], savings: [], pensions: [], payslips: [] });
@@ -124,7 +122,6 @@ test('KB7 an updated app.js reaches a client that already has the service worker
 });
 
 test('KB8 restoring a backup shows a visible success message', async ({ page }) => {
-  test.fail();   // today: the message is set and then wiped by render()
   await createTracker(page);
   await addEntry(page, 'income', { name: 'Round trip', amount: 7 });
   const { json } = await downloadBackup(page);

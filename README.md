@@ -4,7 +4,7 @@ A private, free, local-first personal finance tracker that runs entirely in the 
 
 ## Status
 
-**Not released to members.** The application is being remediated in reviewed stages. Known problems (data-loss, failed-save handling, backup validation and a stored script-injection risk in restore) are recorded as expected-failure tests in `tests/known-bugs.spec.js` and must be fixed and independently verified before any member uses the app.
+**Not released to members.** The application is being remediated in reviewed stages. Known problems still open (locking leaves financial data in the page, the service-worker update path and Escape not closing the edit dialog) are recorded as expected-failure tests in `tests/known-bugs.spec.js`. Also still open: two unlocked tabs saving at the same time can lose changes. These must be fixed and independently verified before any member uses the app.
 
 Nothing here claims that any browser or device is supported until the CI results show it. The mobile projects use emulated viewports and are not a substitute for testing on physical phones and tablets.
 
@@ -38,7 +38,7 @@ npm run verify:baseline  # runtime files unchanged?
 
 - `tests/app.spec.js`: core behaviour (create, unlock, wrong passphrase, layout, calculations).
 - `tests/golden-fixtures.spec.js`: the golden v1 vaults unlock, are not rewritten by unlocking, keep the exact v1 shape after edits, and round-trip through backup/restore.
-- `tests/known-bugs.spec.js`: six tests marked `test.fail()` (KB1, KB5-KB9; KB2-KB4 were fixed in Stage 1 and now run as normal tests). Each states the correct behaviour. When a stage fixes a bug, its test starts passing, Playwright reports "expected to fail but passed", and the fixing commit removes the `test.fail()` line.
+- `tests/known-bugs.spec.js`: three tests marked `test.fail()` (KB1, KB7, KB9). KB2-KB4 were fixed in Stage 1 and KB5, KB6 and KB8 in Stage 2, and now run as normal tests. Each states the correct behaviour. When a stage fixes a bug, its test starts passing, Playwright reports "expected to fail but passed", and the fixing commit removes the `test.fail()` line.
 
 ## Lockfile
 
