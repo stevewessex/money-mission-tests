@@ -24,6 +24,13 @@ You need the live address (ending `.pages.dev`) from `DEPLOY.md`.
 ## C. Tell me
 For each item that did not work: which phone, which browser, what you tapped, and a screenshot. Items that work need only a tick.
 
+## C2. Recovery key test
+- [ ] Backup tab, then **Create a recovery key**. Enter your test passphrase. **Write the key on paper.** Tick the box, tap Finish.
+- [ ] Lock the app. On the unlock screen tap **Forgot your passphrase?** and read "How a recovery key works". Is it clear to you?
+- [ ] Type the key from your paper, choose a **new** passphrase, tap **Recover my tracker**. Your test entries should still be there.
+- [ ] Lock again and check the **new** passphrase unlocks, and the old one does not.
+- [ ] Mistype one character of the recovery key on purpose. You should get a clear message, and nothing changes.
+
 ## D. Erase test and tidy-up
 - [ ] On the unlock screen tap "Forgot your passphrase?". Read the warning. Tick the box, type ERASE, and check the red button only works when both are done. Tap Cancel the first time and check unlock still works.
 - [ ] Then on the Backup tab, scroll to "Erase everything", do it properly (tick and type ERASE), and check the app returns to the "create" screen with nothing left from your test.

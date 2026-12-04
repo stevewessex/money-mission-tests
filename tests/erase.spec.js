@@ -64,8 +64,12 @@ test('a forgotten passphrase: wrong guesses never erase anything, the unlock scr
   expect(await readVaultRecord(page), 'a wrong guess must never delete the vault').not.toBeNull();
 
   await page.locator('#forgotButton').click();
+  await expect(page.locator('#forgotDialog')).toBeVisible();
+  await expect(page.locator('#noRecoverPanel')).toBeVisible();       // no recovery key was set up
+  await expect(page.locator('#noRecoverPanel')).toContainText(/cannot be recovered/i);
+  await page.locator('#forgotErase').click();
   await expect(page.locator('#eraseDialog')).toBeVisible();
-  await expect(page.locator('#eraseIntro')).toContainText(/no way to recover/i);
+  await expect(page.locator('#eraseIntro')).toContainText(/last resort/i);
   await expect(page.locator('#eraseConfirm')).toBeDisabled();
   await page.locator('#eraseCancel').click();
   expect(await readVaultRecord(page)).not.toBeNull();
@@ -73,6 +77,7 @@ test('a forgotten passphrase: wrong guesses never erase anything, the unlock scr
 
   await page.evaluate(() => document.getElementById('lockButton').click());
   await page.locator('#forgotButton').click();
+  await page.locator('#forgotErase').click();
   await eraseDeliberately(page);
   await expect(page.locator('#createFields')).toBeVisible();
   await expect(page.locator('#unlockFields')).toBeHidden();

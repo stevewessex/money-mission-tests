@@ -11,6 +11,7 @@ A free, single-page, browser-only personal finance tracker: income, bills, debts
 - Cipher: AES-GCM, 256-bit key, 12-byte random IV generated fresh on every save, no additional authenticated data.
 - Key derivation: PBKDF2, HMAC-SHA-256, **310,000 iterations**, 16-byte random salt per vault, via Web Crypto. The derived key is created non-extractable.
 - The passphrase is never stored. Minimum length is **10 characters** (no other strength rule). There is no recovery: forgetting it loses the data unless the member holds a backup.
+- Optionally, a second record under the key `member-vault-recovery` holds the vault key wrapped by a member-held recovery key (see `RECOVERY-KEY.md`). The v1 vault record is unchanged.
 - Backups are `{ format: "money-mission-encrypted-backup", ...the same record }`, downloaded as a file; same passphrase protects them.
 
 ## 3. Data in use
@@ -24,12 +25,13 @@ Planned host: Cloudflare Pages Free (see `DEPLOY.md`). Headers in `_headers`: `C
 ## 4a. Hosting-side assumptions to check
 The test server applies `_headers` itself. Whether Cloudflare applies them identically on the live site has **not** been checked (the app is not deployed yet).
 
-## 5. What has been tested (30 tests per browser project)
+## 5. What has been tested (34 tests per browser project)
 Run in GitHub Actions on five browser projects: Chromium, Firefox and WebKit on desktop, plus phone-sized emulations of Chromium and WebKit. Highlights:
 - **Format stability:** golden v1 vault fixtures unlock, are not rewritten by unlocking, keep the exact v1 shape after edits, and round-trip through backup and restore (ASCII and non-ASCII passphrases).
 - **Ten defects found in the first review, each now a regression test (KB1-KB10):** lock leaves data in the page; double submit creates two entries; failed save reported as saved; a stale second create form overwrote an existing vault; backups missing sections were accepted; a hostile backup id could run script; installed clients never received new code; restore showed no success message; Escape did not close the edit dialog; a stale second window overwrote another window's saved changes.
 - **Headers:** the app runs under the production CSP with zero violations (browser `securitypolicyviolation` events and console checked).
 - **Installability:** manifest and icons are present and correctly sized.
+- **Recovery key:** see the test list in `RECOVERY-KEY.md`; includes mutation checks that creation verifies the passphrase, that recovery is bound to the vault salt, and that erase removes the recovery record.
 - **Erase everything:** cannot happen with a wrong word, wrong case, a missing tick, Cancel or Escape; a wrong passphrase never deletes anything; when done deliberately the stored record is really gone and a fresh tracker can be created.
 - **Integrity:** CI checks the five runtime files and four icons against reviewed SHA-256 hashes (`baseline.sha256`).
 To reproduce: `npm ci`, `npx playwright install`, `npx playwright test`.
@@ -47,7 +49,7 @@ No independent audit, penetration test or code review. No accessibility review. 
 7. **Residual risk from the local device.** Anyone with an unlocked device or malware on it can read the open tracker. Lock-on-hide mitigates the case of walking away.
 8. **Cross-window conflicts** are detected by comparing the stored record's IV before each write; the stale window refuses to save. Restore deliberately overwrites without that check.
 9. **Service worker upgrades.** A device with an older worker installed switches to the new one only when its browser next checks for updates.
-10. **Forgotten passphrase and erasing.** There is deliberately no recovery of a forgotten passphrase (no server holds anything). The unlock screen offers "Forgot your passphrase?", leading to an erase-and-start-again dialog, and the Backup tab has an "Erase everything" control. Erasing needs a tick box and typing ERASE exactly; it deletes the stored vault record. Please review whether that is hard enough to trigger by accident and whether the wording is clear. A possible future option, not built, is an offline recovery key held by the member; it would add a second secret and needs your view before anything is built.
+10. **Forgotten passphrase, recovery key and erasing.** There is no server-side recovery: nothing but the device holds anything. Members may create an optional **recovery key** (160 random bits, shown once, kept on paper) that wraps the vault key; it is designed in `RECOVERY-KEY.md` and needs your review (HKDF use, binding to the vault salt, `deriveBits` equivalence, storing the wrapped key beside the vault). The unlock screen's "Forgot your passphrase?" offers the recovery key or, as a last resort, "Erase and start again"; the Backup tab also has "Erase everything". Erasing needs a tick box and typing ERASE exactly and deletes both records. Please review the wording and whether erasing is hard enough to trigger by accident.
 11. **Anything else** the reviewer finds. Please report with steps to reproduce so each finding can become a failing test first.
 
 ## 8. Where to look
