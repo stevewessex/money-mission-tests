@@ -24,12 +24,13 @@ Planned host: Cloudflare Pages Free (see `DEPLOY.md`). Headers in `_headers`: `C
 ## 4a. Hosting-side assumptions to check
 The test server applies `_headers` itself. Whether Cloudflare applies them identically on the live site has **not** been checked (the app is not deployed yet).
 
-## 5. What has been tested (28 tests per browser project)
+## 5. What has been tested (30 tests per browser project)
 Run in GitHub Actions on five browser projects: Chromium, Firefox and WebKit on desktop, plus phone-sized emulations of Chromium and WebKit. Highlights:
 - **Format stability:** golden v1 vault fixtures unlock, are not rewritten by unlocking, keep the exact v1 shape after edits, and round-trip through backup and restore (ASCII and non-ASCII passphrases).
 - **Ten defects found in the first review, each now a regression test (KB1-KB10):** lock leaves data in the page; double submit creates two entries; failed save reported as saved; a stale second create form overwrote an existing vault; backups missing sections were accepted; a hostile backup id could run script; installed clients never received new code; restore showed no success message; Escape did not close the edit dialog; a stale second window overwrote another window's saved changes.
 - **Headers:** the app runs under the production CSP with zero violations (browser `securitypolicyviolation` events and console checked).
 - **Installability:** manifest and icons are present and correctly sized.
+- **Erase everything:** cannot happen with a wrong word, wrong case, a missing tick, Cancel or Escape; a wrong passphrase never deletes anything; when done deliberately the stored record is really gone and a fresh tracker can be created.
 - **Integrity:** CI checks the five runtime files and four icons against reviewed SHA-256 hashes (`baseline.sha256`).
 To reproduce: `npm ci`, `npx playwright install`, `npx playwright test`.
 
@@ -46,8 +47,8 @@ No independent audit, penetration test or code review. No accessibility review. 
 7. **Residual risk from the local device.** Anyone with an unlocked device or malware on it can read the open tracker. Lock-on-hide mitigates the case of walking away.
 8. **Cross-window conflicts** are detected by comparing the stored record's IV before each write; the stale window refuses to save. Restore deliberately overwrites without that check.
 9. **Service worker upgrades.** A device with an older worker installed switches to the new one only when its browser next checks for updates.
-10. **No in-app way to delete the whole tracker.** Members can delete individual entries, but there is no "erase everything" control; the only route is clearing the site's data in the browser settings. Is that acceptable for a privacy-focused product?
+10. **Forgotten passphrase and erasing.** There is deliberately no recovery of a forgotten passphrase (no server holds anything). The unlock screen offers "Forgot your passphrase?", leading to an erase-and-start-again dialog, and the Backup tab has an "Erase everything" control. Erasing needs a tick box and typing ERASE exactly; it deletes the stored vault record. Please review whether that is hard enough to trigger by accident and whether the wording is clear. A possible future option, not built, is an offline recovery key held by the member; it would add a second secret and needs your view before anything is built.
 11. **Anything else** the reviewer finds. Please report with steps to reproduce so each finding can become a failing test first.
 
 ## 8. Where to look
-`app.js` is 56 lines of dense code: key handling and saving lines 11-15, idle timer 19, lock 23, restore validation 47-50, visibility lock 54. Tests are in `tests/`. Decisions and limits are in `README.md` and `DEPLOY.md`.
+`app.js` is 62 lines of dense code: key handling and saving lines 11-15, idle timer 19, lock 23, restore validation 47-50, visibility lock 54. Tests are in `tests/`. Decisions and limits are in `README.md` and `DEPLOY.md`.

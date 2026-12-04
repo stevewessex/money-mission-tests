@@ -24,8 +24,7 @@ You need the live address (ending `.pages.dev`) from `DEPLOY.md`.
 ## C. Tell me
 For each item that did not work: which phone, which browser, what you tapped, and a screenshot. Items that work need only a tick.
 
-## D. Afterwards
-The app has no "delete everything" button yet, so clear the test data through the phone's browser settings:
-- iPhone: Settings, then Apps, then Safari, then Advanced, then Website Data. Find the app's address and remove it.
-- Android Chrome: tap the padlock beside the address, then Permissions or Site settings, then Delete data (or Clear and reset).
-If you installed it to your home screen, remove the icon too.
+## D. Erase test and tidy-up
+- [ ] On the unlock screen tap "Forgot your passphrase?". Read the warning. Tick the box, type ERASE, and check the red button only works when both are done. Tap Cancel the first time and check unlock still works.
+- [ ] Then on the Backup tab, scroll to "Erase everything", do it properly (tick and type ERASE), and check the app returns to the "create" screen with nothing left from your test.
+If you installed it to your home screen, remove the icon too. (Clearing the browser's website data for the address also works.)

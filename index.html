@@ -20,7 +20,7 @@
 <label for="pass2">Confirm your passphrase</label><input id="pass2" type="password" autocomplete="new-password" placeholder="Enter it again">
 <button id="createButton" class="primary full" type="button">Create my private tracker</button>
 </div>
-<div id="unlockFields" class="hidden"><label for="unlockPass">Your passphrase</label><input id="unlockPass" type="password" autocomplete="current-password"><button id="unlockButton" class="primary full" type="button">Unlock my tracker</button></div>
+<div id="unlockFields" class="hidden"><label for="unlockPass">Your passphrase</label><input id="unlockPass" type="password" autocomplete="current-password"><button id="unlockButton" class="primary full" type="button">Unlock my tracker</button><button id="forgotButton" class="link-button" type="button">Forgot your passphrase?</button></div>
 <p id="gateError" class="error" role="alert"></p>
 <p class="fine">Keep your passphrase safe. It cannot be reset by us. If you lose it and have no backup, your encrypted information cannot be recovered.</p>
 </div>
@@ -35,6 +35,7 @@
 <footer class="app-footer"><span>Your information stays on this device.</span><span id="lastSaved"></span></footer>
 </section>
 </main>
+<div id="eraseDialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="eraseTitle"><div class="modal-card"><button id="eraseClose" class="close" aria-label="Close" type="button">×</button><h2 id="eraseTitle">Erase everything on this device?</h2><p id="eraseIntro"></p><p>This permanently deletes your encrypted tracker from this device. <strong>It cannot be undone.</strong> Nothing is stored anywhere else, so anything not saved in a backup file is gone for good.</p><label class="check"><input id="eraseUnderstand" type="checkbox"> I understand this cannot be undone</label><label for="eraseWord">Type <strong>ERASE</strong> to confirm</label><input id="eraseWord" autocomplete="off" autocapitalize="characters" spellcheck="false"><p id="eraseError" class="error"></p><button id="eraseConfirm" class="danger full" type="button" disabled>Erase everything</button><button id="eraseCancel" class="secondary full" type="button">Cancel, keep my tracker</button></div></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button id="closeModal" class="close" aria-label="Close">×</button><h2 id="modalTitle">Add item</h2><form id="itemForm"><div id="formFields"></div><p id="formError" class="error"></p><button class="primary full" type="submit">Save</button></form></div></div>
 <script src="/app.js" defer></script>
 </body></html>
