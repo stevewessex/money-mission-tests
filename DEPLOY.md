@@ -1,39 +1,36 @@
 # Putting The Money Mission online (free hosting)
 
-Decision (agreed): a separate web address on free static hosting, not part of the existing website. Cloudflare Pages Free is the preferred host.
+Decision (agreed): a separate web address on free static hosting, not part of the existing website. Cloudflare is the host.
 The hosting only hands out the app files. Members' financial information is never uploaded or stored there; it stays encrypted on each member's own device.
 
 ## What gets hosted
 Only the files `build-site.sh` copies into `dist/`: `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `_headers` and the four app icons in `icons/`.
-Tests, package files and this guide are not hosted. CI checks this on every push ("deploy bundle contains only the app files").
+Tests, package files and these guides are not hosted. `wrangler.jsonc` tells Cloudflare to publish only `dist/`. A test (`tests/deploy-config.spec.js`) checks there is no Worker script, no Functions folder and nothing billable configured.
 
-## Free-plan limits (from Cloudflare's own documentation, read 3 December 2026; these can change and are not promises)
-- Requests for static files are documented as free and unlimited, as long as the site uses no Pages Functions.
-- Free plan: 500 builds a month, one build at a time, builds time out after 20 minutes.
-- Free plan: up to 20,000 files per site and 25 MiB per file. This app is 6 small files.
-- A `_headers` file may hold up to 100 rules; this one has 2.
-- Cloudflare now recommends a newer product (Workers Static Assets) for brand-new projects. Pages still works and is documented, but Cloudflare could retire or change it. The app is plain static files, so it can be moved to another free static host without changing the app.
+## Free-plan facts (from Cloudflare's own documentation, read 4-5 December 2026; these can change and are not promises)
+- Requests for static files are documented as free and unlimited, and storing them costs nothing extra. Only requests that run Worker code are billed.
+- Builds: the free plan allows 3,000 build minutes a month and one build at a time. Each build of this app takes about a minute or less.
+- The `_headers` file is supported for static files and applies the security headers.
+- Cloudflare is steering new projects to this "Workers with static assets" setup. The older Cloudflare Pages route also still exists (500 builds a month on the free plan, 20,000 files, 25 MiB per file). The app is plain static files, so it can move between them, or to another host, without changing the app.
 
 ## Rules that keep it at £0
-- Never add a `functions/` folder or a `_worker.js` file. Functions are billed as Workers and have their own daily limit.
-- Never add paid add-ons (Pro plan, Workers Paid, extra analytics products). If Cloudflare ever asks for a payment card or shows a charge, stop and ask.
+- Never add a `functions/` folder, a `_worker.js` file or a `main` entry in `wrangler.jsonc`. Worker code is billed.
+- Never add paid add-ons (Workers Paid, extra storage or database products, paid plans). If Cloudflare ever asks for a payment card or shows a charge, stop and ask.
 
-## Steps (about 15 minutes, in the Cloudflare dashboard; menu names may differ slightly)
-1. Create a free Cloudflare account and sign in.
-2. Go to **Workers & Pages**, then **Create**, then choose **Pages**, then **Connect to Git**.
-3. Connect GitHub. When GitHub asks which repositories to allow, choose **Only select repositories** and pick `money-mission-tests`.
-4. Settings to enter:
-   - Production branch: `main`
-   - Framework preset: `None`
+## Steps (in the Cloudflare dashboard; names may differ slightly)
+1. Sign in at `dash.cloudflare.com`, then **Create an app** and connect GitHub (choose `money-mission-tests`).
+2. On the settings page enter:
+   - Project name: `money-mission` (this must match `name` in `wrangler.jsonc`)
    - Build command: `sh build-site.sh`
-   - Build output directory: `dist`
-   - Environment variables: none
-5. Click **Save and Deploy**. When it finishes, Cloudflare shows an address ending `.pages.dev`. Open it: you should see "Create your private vault".
-6. Every later push to `main` redeploys automatically (each one counts as one of the 500 monthly builds).
+   - Deploy command: `npx wrangler deploy` (leave the default)
+   - Turn **Enable Preview builds** off (there are no other branches to preview)
+   - Leave any environment variables and root directory empty
+3. Click **Deploy**. When it finishes Cloudflare shows an address ending `.workers.dev`. Open it: you should see "Create your private vault".
+4. Every later push to `main` redeploys automatically.
 
 ## After it is live
 - Open the address on a phone and on a computer, create a vault with a test passphrase, add an entry, lock, unlock.
 - Check the security headers with a free checker such as securityheaders.com. Expect a good grade and a Content-Security-Policy.
 - Try installing it: on Android Chrome use the menu's Install app / Add to Home screen; on iPhone Safari use Share then Add to Home Screen. The icons and manifest are tested here, but the install prompt itself can only be checked on a real phone.
-- A custom address on your own domain is optional and free to add on Pages, but I have not verified the DNS steps for your setup. Start with the `.pages.dev` address.
+- A custom address on your own domain is optional; the DNS steps have not been verified for your setup. Start with the `.workers.dev` address.
 - The README still says the app is not released to members. It has not had an independent security review, a real-device test, or a full accessibility check.

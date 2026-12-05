@@ -1,0 +1,8 @@
+{
+  // Cloudflare hosting config: publish ONLY the built folder (see build-site.sh). No Worker script, no Functions: static files only.
+  "name": "money-mission",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
