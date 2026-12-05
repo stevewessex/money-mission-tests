@@ -23,6 +23,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Require a lockfile (generate one with the "Generate lockfile" workflow)
         run: test -f package-lock.json
+  site-bundle:
+    name: deploy bundle contains only the app files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build-site.sh
+      - name: Bundle must be exactly the app files and icons, byte-identical to the reviewed baseline
+        run: |
+          test "$(LC_ALL=C ls -A dist | LC_ALL=C sort | tr '\n' ' ')" = "_headers app.js icons index.html manifest.webmanifest styles.css sw.js "
+          cd dist && sha256sum -c ../baseline.sha256
   browser-tests:
     name: ${{ matrix.project }}
     runs-on: ubuntu-24.04
