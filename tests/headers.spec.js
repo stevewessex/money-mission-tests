@@ -14,6 +14,7 @@ test('security headers are served and the app runs under them with no CSP violat
   expect(h['content-security-policy']).toContain("default-src 'none'");
   expect(h['x-content-type-options']).toBe('nosniff');
   expect(h['referrer-policy']).toBe('no-referrer');
+  expect(h['strict-transport-security']).toBe('max-age=31536000');
   expect((await page.request.get('/_headers')).status(), 'the headers file itself must not be served').toBe(404);
   expect((await page.request.get('/sw.js')).headers()['cache-control']).toBe('no-cache');
 
