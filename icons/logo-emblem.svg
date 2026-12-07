@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The Money Mission emblem">
+  <!-- DRAFT emblem: rising bars and an upward gold arrow, from the brand handover. Replace with the designer's master logo when supplied. -->
+  <circle cx="256" cy="256" r="256" fill="#14263A"/>
+  <circle cx="256" cy="256" r="234" fill="none" stroke="#1C9691" stroke-width="8"/>
+  <rect x="126" y="290" width="62" height="90" rx="10" fill="#1C9691"/>
+  <rect x="225" y="240" width="62" height="140" rx="10" fill="#1C9691"/>
+  <rect x="324" y="190" width="62" height="190" rx="10" fill="#1C9691"/>
+  <path d="M122 268 L352 150" fill="none" stroke="#F2B705" stroke-width="24" stroke-linecap="round"/>
+  <polygon points="404,124 359,190 324,122" fill="#F2B705" stroke="#F2B705" stroke-width="10" stroke-linejoin="round"/>
+</svg>

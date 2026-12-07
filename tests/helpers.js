@@ -6,7 +6,7 @@ const http = require('node:http');
 const { expect } = require('@playwright/test');
 
 const ROOT = path.resolve(__dirname, '..');
-const RUNTIME_FILES = ['index.html', 'app.js', 'styles.css', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+const RUNTIME_FILES = ['index.html', 'app.js', 'styles.css', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/logo-emblem.svg'];
 const PASS = 'SamplePassphrase!234';
 const SECTIONS = ['income', 'bills', 'debts', 'savings', 'pensions', 'payslips'];
 const enc = new TextEncoder();
@@ -96,7 +96,7 @@ const settle = (page, ms = 1200) => page.waitForTimeout(ms);
 function startTempServer() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mm-'));
   for (const f of RUNTIME_FILES) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(dir, f)); }
-  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
   const server = http.createServer((req, res) => {
     const p = new URL(req.url, 'http://x').pathname;
     const file = path.join(dir, p === '/' ? 'index.html' : p.slice(1));
