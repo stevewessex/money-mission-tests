@@ -31,6 +31,13 @@ For each item that did not work: which phone, which browser, what you tapped, an
 - [ ] Lock again and check the **new** passphrase unlocks, and the old one does not.
 - [ ] Mistype one character of the recovery key on purpose. You should get a clear message, and nothing changes.
 
+## C3. New-device test (needs two devices, or your phone plus a computer)
+- [ ] On device 1, open the Backup tab and download the encrypted backup. Send the file to device 2 (email it to yourself is fine).
+- [ ] On device 2, open the site. The first screen should ask **Sign in or Set up**. Choose **Sign in**.
+- [ ] Choose the file, type the passphrase from device 1, tap **Bring my tracker here**. Your test entries should appear.
+- [ ] Try a wrong passphrase first: you should get a clear message and nothing should be created.
+- [ ] Is it clear to you what to do at each step? Tell me anything confusing.
+
 ## D. Erase test and tidy-up
 - [ ] On the unlock screen tap "Forgot your passphrase?". Read the warning. Tick the box, type ERASE, and check the red button only works when both are done. Tap Cancel the first time and check unlock still works.
 - [ ] Then on the Backup tab, scroll to "Erase everything", do it properly (tick and type ERASE), and check the app returns to the "create" screen with nothing left from your test.

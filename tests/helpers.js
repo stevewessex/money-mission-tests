@@ -39,6 +39,7 @@ const backupFile = obj => ({ name: 'backup.json', mimeType: 'application/json', 
 // ---- UI helpers (wait on real UI state, never on fixed sleeps) ----
 async function createTracker(page, name = 'Sample Member', pass = PASS) {
   await page.goto('/');
+  await page.locator('#chooseSetUp').click();                        // a fresh device first asks: Sign in or Set up
   await page.locator('#memberName').fill(name);
   await page.locator('#pass').fill(pass);
   await page.locator('#pass2').fill(pass);

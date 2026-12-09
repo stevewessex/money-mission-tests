@@ -46,8 +46,8 @@ test('erasing from inside the app needs a tick AND the exact word, can be cancel
   await expect(page.locator('#workspace')).toBeHidden();
   expect(await readVaultRecord(page), 'the stored vault must be gone').toBeFalsy();
 
-  await page.reload();                                             // still gone after a reload, and a fresh tracker can be created
-  await expect(page.locator('#createFields')).toBeVisible();
+  await page.reload();                                             // still gone after a reload: a fresh device asks Sign in or Set up
+  await expect(page.locator('#chooseFields')).toBeVisible();
   await createTracker(page, 'Second Member');
   await openTab(page, 'income');
   await expect(page.locator('#view')).not.toContainText('Entry that must be erased');

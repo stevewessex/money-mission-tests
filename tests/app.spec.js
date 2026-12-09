@@ -8,6 +8,7 @@ test('member creates a local vault and saved income survives reload', async ({ p
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /welcome to your money mission/i })).toBeVisible();
+  await page.getByRole('button', { name: /^Set up/ }).click();                // the first screen asks: Sign in or Set up
   await page.locator('#memberName').fill('Sample Member');
   await page.locator('#pass').fill(PASS);
   await page.locator('#pass2').fill(PASS);
@@ -32,6 +33,11 @@ test('mobile layout has no page-level horizontal overflow (gate and workspace)',
   const overflow = () => page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }));
   const gate = await overflow();
   expect(gate.page, 'gate overflows horizontally').toBeLessThanOrEqual(gate.viewport + 1);
+  await page.locator('#chooseSignIn').click();                        // the other first-screen states must not overflow either
+  expect((await overflow()).page, 'bring-from-another-device screen overflows horizontally').toBeLessThanOrEqual(gate.viewport + 1);
+  await page.locator('#backFromBring').click();
+  await page.locator('#chooseSetUp').click();
+  expect((await overflow()).page, 'create screen overflows horizontally').toBeLessThanOrEqual(gate.viewport + 1);
   await page.locator('#memberName').fill('Mobile Test');
   await page.locator('#pass').fill(PASS);
   await page.locator('#pass2').fill(PASS);
@@ -45,6 +51,7 @@ test('mobile layout has no page-level horizontal overflow (gate and workspace)',
 
 test('short passwords are rejected', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#chooseSetUp').click();
   await page.locator('#memberName').fill('Password Test');
   await page.locator('#pass').fill('short');
   await page.getByRole('button', { name: 'Create my private tracker' }).click();

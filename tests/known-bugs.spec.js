@@ -54,6 +54,7 @@ test('KB3 a failed save is reported as NOT saved, and retrying creates no duplic
 test('KB4 a second tab holding a stale "create" form cannot overwrite an existing vault', async ({ context }) => {
   const A = await context.newPage(); const B = await context.newPage();
   await A.goto('/'); await B.goto('/');
+  await A.locator('#chooseSetUp').click(); await B.locator('#chooseSetUp').click();   // both windows now hold a "create" form
   await A.locator('#memberName').fill('Tab A'); await A.locator('#pass').fill('Passphrase-AAAA-1111'); await A.locator('#pass2').fill('Passphrase-AAAA-1111');
   await A.locator('#createButton').click();
   await expect(A.locator('#workspace')).toBeVisible({ timeout: 30000 });
