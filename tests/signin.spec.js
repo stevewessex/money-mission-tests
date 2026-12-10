@@ -53,6 +53,7 @@ test('new-device journey: a backup from device A opens on a brand-new device B w
   try {
     await B.page.goto('/');
     await B.page.locator('#chooseSignIn').click();
+    await expect(B.page.locator('#bringFields')).toBeVisible();          // wait for the screen to open: opening it clears the file box
     await B.page.locator('#bringFile').setInputFiles(file);
     await B.page.locator('#bringPass').fill('the wrong passphrase');
     await B.page.locator('#bringButton').click();
