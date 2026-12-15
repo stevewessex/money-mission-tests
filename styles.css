@@ -10,3 +10,13 @@
 @media(min-width:1000px){#workspace{display:grid;grid-template-columns:232px minmax(0,1fr);column-gap:36px;align-items:start}#workspace>.welcome-row,#workspace>#view,#workspace>.app-footer{grid-column:2}#workspace>nav.tabs{grid-column:1;grid-row:1/span 4;position:sticky;top:20px;flex-direction:column;overflow:visible;border:0;margin:0;padding:6px 0;gap:4px;align-self:start}#workspace>nav.tabs .tab{width:100%;text-align:left;border-radius:12px;padding:11px 14px;white-space:normal}.tab .ico{display:inline-block;width:24px;margin-right:6px;text-align:center}}
 .tab .ico{display:none}
 @media(min-width:1000px){.tab .ico{display:inline-block}}
+
+/* More colour: brand palette used boldly (navy, teal, gold, mist, slate) */
+body{background-image:linear-gradient(180deg,#DDEFEE 0,rgba(241,246,247,0) 460px);background-repeat:no-repeat}
+#workspace>.welcome-row{background:linear-gradient(110deg,#14263A 0%,#14263A 48%,#16626B 100%);color:#fff;border-radius:20px;padding:22px 26px;margin-bottom:18px;box-shadow:0 8px 24px #14263a26;align-items:center}
+.welcome-row .eyebrow{color:#F2B705}.welcome-row h1{color:#fff}.welcome-row p.muted{color:#D5E3E6}.welcome-row .month-chip{background:#ffffff26;color:#fff}
+.tab.active{background:#167A76;color:#fff}
+.metric{border-top:5px solid #1C9691}.metric:nth-child(1){border-top-color:#1C9691;background:#E7F5F4}.metric:nth-child(2){border-top-color:#14263A;background:#E8ECF2}.metric:nth-child(3){border-top-color:#5B6B7A;background:#EEF0F3}.metric:nth-child(4){border-top-color:#F2B705;background:#FFF6D6}.metric:nth-child(5){border-top-color:#167A76;background:#E6F2EC}.metric:nth-child(6){border-top-color:#1C9691;background:#fff}
+.list-item{border-left:6px solid #C9D6DC}.li-income{border-left-color:#1C9691}.li-bills{border-left-color:#14263A}.li-debts{border-left-color:#5B6B7A}.li-savings{border-left-color:#F2B705}.li-pensions{border-left-color:#167A76}.li-payslips{border-left-color:#7FB8B5}
+.section-head h2::after,.insight h3::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:#F2B705;margin-top:8px}
+.mission{border-left:6px solid #F2B705}.mission .goal-progress::-webkit-progress-value{background:#F2B705}.mission .goal-progress::-moz-progress-bar{background:#F2B705}
